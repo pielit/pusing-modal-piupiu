@@ -1,5 +1,7 @@
 import {kinds,validateGraph} from './model.js';
-const json=(v,status=200)=>new Response(JSON.stringify(v),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
+import {createSession,readSession,verifyPassword,sessionCookie,clearSessionCookie,cookieHeader} from './auth.js';
+
+const json=(v,status=200,headers={})=>new Response(JSON.stringify(v),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff',...headers}});
 const validId=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(s);
 const amount=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100000000;
 const date=v=>typeof v==='string'&&/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v);
@@ -29,13 +31,29 @@ function valid(op){
  }
 }
 async function pull(env,owner){const {results}=await env.DB.prepare('SELECT kind,item_id,payload FROM modal_items WHERE owner=?').bind(owner).all();return results.map(r=>({kind:r.kind,id:r.item_id,value:JSON.parse(r.payload)}))}
+
 export async function handle(request,env,assets){
- const u=new URL(request.url),p=u.pathname,owner=request.headers.get('oai-authenticated-user-id');
+ const u=new URL(request.url),p=u.pathname;
+ if(p==='/api/login'){
+  if(request.method!=='POST')return json({error:'Method not allowed'},405);
+  const origin=request.headers.get('origin');
+  if(origin&&origin!==u.origin)return json({error:'Invalid origin'},403);
+  if(!env.APP_PASSWORD_HASH||!env.SESSION_SECRET)return json({error:'Auth not configured'},503);
+  let data;try{data=await request.json()}catch{return json({error:'Bad request'},400)}
+  if(!await verifyPassword(data?.password,env.APP_PASSWORD_HASH))return json({error:'Password salah'},401);
+  const token=await createSession(env.SESSION_SECRET,'owner');
+  return json({id:'owner'},200,{'set-cookie':sessionCookie(token)});
+ }
+ if(p==='/api/logout'){
+  if(request.method!=='POST')return json({error:'Method not allowed'},405);
+  return json({ok:true},200,{'set-cookie':clearSessionCookie()});
+ }
+ if(!env.SESSION_SECRET)return json({error:'Auth not configured'},503);
+ const owner=await readSession(env.SESSION_SECRET,cookieHeader(request));
  if(p==='/api/session'){
   if(request.method!=='GET')return json({error:'Method not allowed'},405);
   if(!owner)return json({error:'Log masuk dahulu'},401);
-  const email=request.headers.get('oai-authenticated-user-email')||'';
-  return json({id:owner,legacyAllowed:!!env.LEGACY_OWNER_EMAIL&&email.toLowerCase()===env.LEGACY_OWNER_EMAIL.toLowerCase()});
+  return json({id:owner,legacyAllowed:false});
  }
  if(p==='/api/sync'){
   if(!owner)return json({error:'Log masuk dahulu'},401);
