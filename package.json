@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "python scripts/build.py",
-    "dev": "node scripts/dev.mjs"
+    "build": "python3 scripts/build.py",
+    "dev": "node scripts/dev.mjs",
+    "test": "node tests/client.test.mjs && node tests/sync.test.mjs"
   }
 }
