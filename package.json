@@ -1,0 +1,9 @@
+{
+  "name": "pusing-modal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python scripts/build.py",
+    "dev": "node scripts/dev.mjs"
+  }
+}
