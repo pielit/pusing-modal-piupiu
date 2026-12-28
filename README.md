@@ -26,6 +26,8 @@ Source: komit Sites 228ba71d72706d12db74261d4423757656739ffe.
 | scripts/dev.mjs | Preview tempatan menggunakan SQLite dalam memori dan identiti mock |
 | tests/ | Ujian pengiraan, validasi API dan pengasingan data |
 
+**Nota export:** repo ini tidak membawa `.openai/hosting.json` (ID projek/platform sengaja dibuang). `scripts/build.py` tetap berjaya tanpa fail itu; untuk deployment, tambah konfigurasi binding/platform sendiri.
+
 ## Ujian dan pembangunan tempatan
 
 Keperluan: Python 3 dan Node.js 24 (node:sqlite). Tiada pakej npm tambahan diperlukan.
