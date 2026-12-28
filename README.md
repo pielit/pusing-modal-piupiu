@@ -53,6 +53,10 @@ Tiada database ID, token atau e-mel pemilik disertakan. LEGACY_OWNER_EMAIL ialah
 
 Penggunaan offline memerlukan pembukaan pertama secara online. Sync berlaku ketika app aktif dan sambungan tersedia. Jangan padam data pelayar sebelum sync selesai.
 
+## Demo statik
+
+Fail `demo/` boleh dibuka di GitHub Pages tanpa Cloudflare. Password demo: `demo123`. Data kekal dalam browser; tiada auth production atau sync awan. App penuh masih perlu Cloudflare + auth.
+
 ## Masukkan ke GitHub melalui iPhone
 
 1. Muat turun ZIP dan simpan dalam Files. Tekan ZIP sekali untuk ekstrak.
