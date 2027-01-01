@@ -1,5 +1,9 @@
 # Pusing Modal — Piupiu 3.0
 
+[![Taja PsmartCalt / Sponsor PsmartCalt](https://img.shields.io/badge/Taja%20%C2%B7%20Sponsor-PsmartCalt-B42363?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sponsors/pielit)
+
+[Kenali PsmartCalt · Explore PsmartCalt](https://pusing-modal-piupiu.workspace-816346.chatgpt.site/kenali-psmartcalt)
+
 Aplikasi pengurusan bisnes kecil (PWA) dalam Bahasa Melayu: produk, stok, jualan, modal, hutang, ansuran, komisen affiliate, perbelanjaan dan laporan.
 
 Source: komit Sites 228ba71d72706d12db74261d4423757656739ffe.
